@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1533">
+<title>Frostlight Lake</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd166' d='m16 2 2 4-2 2-2-2z'/%3E%3Cpath fill='%232f8f62' d='m16 6 7 9h-3l6 7h-4l5 6H5l5-6H6l6-7H9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Frostlight Lake game view"></canvas>
+<div id="fade"></div>
+
+<div id="hud" hidden>
+  <div class="hud-left">
+    <div class="label">Score</div><div id="score">0</div>
+    <div id="slots" aria-label="Presents on your sled"></div>
+  </div>
+  <div class="hud-mid">
+    <div id="clock">2:30</div><div class="label" id="clockLabel">until midnight</div>
+    <div id="arrow"><svg viewBox="0 0 40 40"><path d="M20 3 34 33 20 26 6 33z"/></svg></div><div id="arrowText"></div>
+  </div>
+  <div class="hud-right">
+    <button id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <div id="treeMeter"><svg viewBox="0 0 60 84" aria-hidden="true">
+      <defs><clipPath id="treeClip"><rect id="treeFill" x="0" y="84" width="60" height="84"/></clipPath><path id="treeShape" d="M30 10 44 30h-6l11 17h-7l13 21H35v9H25v-9H5l13-21h-7l11-17h-6z"/></defs>
+      <use href="#treeShape" class="tree-off"/><use href="#treeShape" class="tree-on" clip-path="url(#treeClip)"/><path id="treeStar" d="m30 0 2.6 6 6.4.6-4.9 4.2 1.5 6.3L30 13.700l-5.600 3.400 1.500-6.300L21 6.600l6.400-.6z"/>
+    </svg><div id="treeCount">0 / 10</div></div>
+  </div>
+  <div id="hint" role="status"></div>
+  <div id="pops"></div>
+  <div class="hud-bottom"><div class="label" id="spiritLabel">Christmas Spirit</div><div id="spirit"><i></i></div></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <div class="pads"><button data-act="boost">Boost</button><button data-act="trick">Trick</button><button data-act="jump" class="big">Jump</button></div>
+</div>
+<div id="skip" hidden>Press any key or tap to skip</div>
+
+<section class="screen" id="title">
+  <h1>Frostlight Lake</h1>
+  <p class="lead">A storm has scattered the village's presents and blown out the great tree. Skate them home and light it before midnight.</p>
+  <nav><button class="primary" data-go="levels">Play</button><button data-go="outfits">Outfits</button><button data-go="settings">Settings</button></nav>
+</section>
+
+<section class="screen panel" id="levels"><h2>Choose a level</h2><div id="levelList"></div><button data-go="title" class="quiet">Back</button></section>
+
+<section class="screen side" id="outfits"><h2>Outfits</h2><p id="starTotal"></p><div id="outfitList"></div><button data-go="title" class="quiet">Back</button></section>
+
+<section class="screen panel" id="settings"><h2>Settings</h2>
+  <div class="set-grid">
+    <div>
+      <label class="row">Music <input type="range" id="setMusic" min="0" max="1" step="0.05"></label>
+      <label class="row">Sound effects <input type="range" id="setSfx" min="0" max="1" step="0.05"></label>
+      <label class="row"><span>Relaxed mode<small>No clock. Best scores are not saved.</small></span><input type="checkbox" id="setRelaxed"></label>
+      <label class="row"><span>Reduced motion<small>Steadier camera and lighter snow.</small></span><input type="checkbox" id="setReduced"></label>
+      <label class="row"><span>High contrast presents<small>Bold outlines around every present.</small></span><input type="checkbox" id="setContrast"></label>
+      <label class="row"><span>Ice reflections<small>Turn off if the game runs slowly.</small></span><input type="checkbox" id="setReflections"></label>
+    </div>
+    <div><h3>Keys</h3><div id="keyList"></div><button id="keyReset" class="quiet">Restore default keys</button></div>
+  </div>
+  <button id="settingsBack" class="quiet">Back</button>
+</section>
+
+<section class="screen panel small" id="pause"><h2>Paused</h2><nav><button class="primary" id="resume">Resume</button><button id="restart">Restart level</button><button data-go="settings">Settings</button><button id="quit">Leave the lake</button></nav></section>
+
+<section class="screen panel small" id="result"><h2 id="resTitle"></h2><p id="resText"></p><div id="resStars"></div><dl id="resTable"></dl><p id="resExtra"></p><nav><button class="primary" id="resNext">Next level</button><button id="resAgain">Play again</button><button id="resLevels">Levels</button></nav></section>
+
+<div id="fail" hidden><h2>This game needs WebGL</h2><p>Turn on hardware acceleration in your browser settings, or open the game in another browser.</p></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
