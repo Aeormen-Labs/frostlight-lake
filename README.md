@@ -1,5 +1,7 @@
 # Frostlight Lake
 
+Play it online: https://aeormen-labs.github.io/frostlight-lake/ (every push to `main` publishes the new version).
+
 A 3D ice skating game for the browser. It is Christmas Eve, a storm has scattered the village's presents, and the great tree on the frozen lake has gone dark. Collect the presents, bring them to the tree and light it before midnight.
 
 Look for the glass bridge and the ice tunnel: both lead to a second, smaller lake with more presents. Snowmen, logs, ice crystals, rolling snowballs and penguins all knock a present off your sled. Low things (logs, snowdrifts, penguins) can be jumped. Skate cleanly to build flow and go faster.
